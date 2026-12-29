@@ -161,12 +161,16 @@ def is_in_manifest(tag, attr, attr_value):
         if localpath.get(attr) == attr_value:
             return True
 
-    # ... and don't forget the lineage snippet
-    try:
-        lm = ElementTree.parse('.repo/manifests/snippets/lineage.xml')
-        lm = lm.getroot()
-    except Exception:
-        lm = ElementTree.Element('manifest')
+    # ... and don't forget the lineage and aospb snippets
+    for snippet in (
+        '.repo/manifests/snippets/lineage.xml',
+        '.repo/manifests/snippets/aospb.xml',
+    ):
+        try:
+            lm = ElementTree.parse(snippet)
+            lm = lm.getroot()
+        except Exception:
+            lm = ElementTree.Element('manifest')
 
     for localpath in lm.findall(tag):
         if localpath.get(attr) == attr_value:
